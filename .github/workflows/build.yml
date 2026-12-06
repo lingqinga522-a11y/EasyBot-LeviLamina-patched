@@ -1,0 +1,26 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xmake-io/github-action-setup-xmake@v1
+      - name: Setup LLVM
+        uses: ZhongRuoyu/setup-llvm@v0
+        with:
+          llvm-version: 22
+      - run: xmake repo -u
+      - run: xmake f -a x64 -m release -p windows --target_type=server -y
+      - run: xmake -y
+      - name: Package
+        run: |
+          cd bin
+          7z a ../EasyBot-LeviLamina-server-windows-x64.zip EasyBot-LeviLamina
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyBot-LeviLamina-server-windows-x64
+          path: EasyBot-LeviLamina-server-windows-x64.zip
