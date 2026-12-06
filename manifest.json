@@ -1,0 +1,9 @@
+{
+    "name": "${modName}",
+    "entry": "${modFile}",
+    "version": "${modVersion}",
+    "type": "native",
+    "platform": "${modPlatform}",
+    "author": "阿清",
+    "description": "EasyBot 的 LeviLamina 桥接模组：把 Minecraft 基岩版服务器接入 EasyBot 主程序，实现 QQ 群与游戏内的双向消息互通、账号绑定、群聊登录等联动能力。"
+}
