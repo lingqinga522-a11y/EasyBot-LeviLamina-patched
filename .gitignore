@@ -1,0 +1,6 @@
+build/
+bin/
+.xmake/
+.vs/
+.vscode/
+*.user
