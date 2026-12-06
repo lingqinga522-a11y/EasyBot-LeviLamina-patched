@@ -1,0 +1,21 @@
+format = 4
+id = "github.com/easybot-team/EasyBot-LeviLamina"
+version = "1.1.0"
+
+[info]
+name = "EasyBot-LeviLamina"
+description = "EasyBot 的 LeviLamina 桥接模组：把 Minecraft 基岩版服务器接入 EasyBot 主程序，实现 QQ 群与游戏内的双向消息互通、账号绑定、群聊登录等联动能力。（作者：阿清）"
+tags = ["chat", "qq", "easybot", "bedrock", "levilamina"]
+logo = "https://raw.githubusercontent.com/easybot-team/EasyBot-LeviLamina/main/docs/logo.png"
+
+[[variants.""]]
+side = "server"
+platform = "win-x64"
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina" = "26.20.*"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://github.com/easybot-team/EasyBot-LeviLamina/releases/download/v{{version}}/EasyBot-LeviLamina-server-windows-x64.zip"]
+place = [{ src = "EasyBot-LeviLamina/", dest = "mods/EasyBot-LeviLamina/" }]
